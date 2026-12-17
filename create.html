@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#130612" />
+  <title>Create Your Birthday Link — Liquid Glass Love</title>
+  <script>if(matchMedia('(pointer:coarse)').matches||innerWidth<800||(navigator.hardwareConcurrency||8)<=4)document.documentElement.classList.add('lite')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/liquid-glass.css" />
+  <link rel="stylesheet" href="./css/enhance.css" />
+</head>
+<body>
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-blob aurora-blob--1"></div>
+    <div class="aurora-blob aurora-blob--2"></div>
+    <div class="aurora-blob aurora-blob--3"></div>
+  </div>
+  <div class="aurora-noise" aria-hidden="true"></div>
+  <canvas id="hearts-canvas" aria-hidden="true"></canvas>
+
+  <header class="top-glass-bar" aria-label="Creator navigation">
+    <div class="top-bar-brand">Create Your Birthday Gift</div>
+    <nav class="top-bar-nav">
+      <a href="#c-share" class="dock-link">🔗 Share Link</a>
+      <a href="#c-hero" class="dock-link">✨ Hero</a>
+      <a href="#c-photos" class="dock-link">📸 Photos</a>
+      <a href="#c-songs" class="dock-link">🎵 Songs</a>
+      <a href="#c-notes" class="dock-link">💌 Notes</a>
+      <a href="./index.html" class="liquid-pill liquid-pill--sm">👁 View Demo</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="liquid-glass admin-card">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+        <div>
+          <span class="section-kicker">Free Gift Builder • Read-Only For Recipient</span>
+          <h1 class="section-title" style="font-size:1.95rem;">Make One For Your Girlfriend</h1>
+          <p style="margin:6px 0 0; font-size:0.9rem; color:var(--text-secondary);">
+            Customize her birthday page below, then generate a private read-only link. She can unwrap, play music, view photos, and open notes—without any ability to edit.
+          </p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <a href="./index.html?preview=creator" target="_blank" rel="noopener" class="liquid-pill liquid-pill--sm">👁 Preview Draft</a>
+          <button type="button" class="liquid-pill liquid-pill--primary liquid-pill--sm" id="c-gen-top-btn">🔗 Generate Her Link</button>
+          <button type="button" class="liquid-pill liquid-pill--sm" id="c-reset-btn">↺ Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="admin-grid" style="margin-top:22px;">
+      <!-- Shareable Link Output -->
+      <section id="c-share" class="liquid-glass admin-card">
+        <span class="section-kicker">Step Final • Send With Love</span>
+        <h2 class="section-title" style="font-size:1.5rem;">Her Read-Only Shareable Link</h2>
+        <p style="font-size:0.88rem; color:var(--text-secondary); margin:8px 0 14px;">
+          Everything you customize is compressed straight into the link—no account or server required. For best link length, paste image URLs or upload up to 4–5 compressed photos; for unlimited full-resolution photos &amp; MP3s, download the standalone HTML file.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <input type="text" id="c-share-url" class="glass-input" readonly placeholder="Click 'Generate & Copy Link' to create her URL..." style="flex:1; min-width:220px;" />
+          <button type="button" class="liquid-pill liquid-pill--primary" id="c-copy-link-btn">🔗 Generate &amp; Copy Link</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:12px;">
+          <span id="c-link-stats" style="font-size:0.82rem; color:var(--rose-soft);"></span>
+          <button type="button" class="liquid-pill liquid-pill--sm" id="c-export-html-btn">📦 Download Standalone index.html</button>
+        </div>
+      </section>
+
+      <!-- Hero & Theme -->
+      <section id="c-hero" class="liquid-glass admin-card">
+        <span class="section-kicker">Personalize</span>
+        <h2 class="section-title" style="font-size:1.5rem;">Hero, Theme &amp; Birthday Wish</h2>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-top:14px;">
+          <div class="field-group">
+            <label class="field-label" for="cf-recipient">Her Name</label>
+            <input type="text" id="cf-recipient" class="glass-input" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="cf-title">Headline</label>
+            <input type="text" id="cf-title" class="glass-input" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="cf-date">Special Date (Together Since)</label>
+            <input type="date" id="cf-date" class="glass-input" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="cf-theme">Liquid Glass Theme</label>
+            <select id="cf-theme" class="glass-select">
+              <option value="rose-quartz">Rose Quartz (Romantic Pink)</option>
+              <option value="midnight-velvet">Midnight Velvet (Deep Violet)</option>
+              <option value="champagne-sunset">Champagne Sunset (Warm Peach)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="cf-subtitle">Subtitle</label>
+          <input type="text" id="cf-subtitle" class="glass-input" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="cf-intro">Opening Love Message</label>
+          <textarea id="cf-intro" class="glass-textarea"></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="cf-wish">Birthday Wish (After Blowing Candles)</label>
+          <textarea id="cf-wish" class="glass-textarea"></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="cf-signature">Your Signature</label>
+          <input type="text" id="cf-signature" class="glass-input" />
+        </div>
+        <label style="display:flex; align-items:center; gap:10px; font-size:0.9rem; cursor:pointer;">
+          <input type="checkbox" id="cf-entrance" checked />
+          Show "Tap to Unwrap Your Surprise" Liquid-Glass Entrance
+        </label>
+      </section>
+
+      <!-- Photos -->
+      <section id="c-photos" class="liquid-glass admin-card">
+        <span class="section-kicker">Memories</span>
+        <h2 class="section-title" style="font-size:1.5rem;">Photos of Us <span style="font-size:.9rem;color:var(--text-muted)">(first 15 form the 3D heart 💖)</span></h2>
+        <label class="drop-zone" id="c-photo-drop" style="display:block; margin-top:14px;">
+          <input type="file" id="c-photo-file" accept="image/*" multiple hidden />
+          <strong>📸 Tap or Drop Photos Here</strong>
+          <div style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;">
+            Auto-compressed so your share link works cleanly on every phone
+          </div>
+        </label>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+          <input type="url" id="c-photo-url" class="glass-input" placeholder="Or paste image URL (https://... — keeps link super short!)" style="flex:1; min-width:200px;" />
+          <input type="text" id="c-photo-cap" class="glass-input" placeholder="Caption" style="flex:1; min-width:150px;" />
+          <input type="text" id="c-photo-date" class="glass-input" placeholder="Date" style="width:120px;" />
+          <button type="button" class="liquid-pill liquid-pill--primary liquid-pill--sm" id="c-add-photo-btn">+ Add URL</button>
+        </div>
+        <div id="c-photos-list" style="margin-top:14px;"></div>
+      </section>
+
+      <!-- Songs -->
+      <section id="c-songs" class="liquid-glass admin-card">
+        <span class="section-kicker">Soundtrack</span>
+        <h2 class="section-title" style="font-size:1.5rem;">Songs &amp; Dedications</h2>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:10px; margin-top:14px;">
+          <input type="text" id="c-song-title" class="glass-input" placeholder="Song Title" />
+          <input type="text" id="c-song-artist" class="glass-input" placeholder="Artist" />
+        </div>
+        <div class="field-group" style="margin-top:10px;">
+          <input type="text" id="c-song-note" class="glass-input" placeholder="Why this song reminds you of her..." />
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <input type="url" id="c-song-url" class="glass-input" placeholder="Paste YouTube, Spotify, or .mp3 URL" style="flex:1; min-width:220px;" />
+          <button type="button" class="liquid-pill liquid-pill--primary liquid-pill--sm" id="c-add-song-btn">+ Add Song</button>
+        </div>
+        <div id="c-songs-list" style="margin-top:14px;"></div>
+      </section>
+
+      <!-- Notes & Extras -->
+      <section id="c-notes" class="liquid-glass admin-card">
+        <span class="section-kicker">Letters &amp; Surprises</span>
+        <h2 class="section-title" style="font-size:1.5rem;">Love Notes, Reasons &amp; Coupons</h2>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-top:14px;">
+          <input type="text" id="c-note-title" class="glass-input" placeholder="Envelope Title" />
+          <input type="text" id="c-note-date" class="glass-input" placeholder="Date" />
+          <input type="text" id="c-note-sig" class="glass-input" placeholder="Signature" />
+        </div>
+        <div class="field-group" style="margin-top:10px;">
+          <textarea id="c-note-text" class="glass-textarea" placeholder="Write a sealed love note..."></textarea>
+        </div>
+        <button type="button" class="liquid-pill liquid-pill--primary liquid-pill--sm" id="c-add-note-btn">💌 Add Love Note</button>
+        <div id="c-notes-list" style="margin-top:12px;"></div>
+
+        <h3 style="margin:22px 0 8px; font-size:1rem; color:var(--rose-soft);">💕 Reasons I Love You</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <input type="text" id="c-reason-input" class="glass-input" placeholder="Add a reason you love her..." style="flex:1; min-width:220px;" />
+          <button type="button" class="liquid-pill liquid-pill--primary liquid-pill--sm" id="c-add-reason-btn">+ Add</button>
+        </div>
+        <div id="c-reasons-list" style="margin-top:10px;"></div>
+
+        <h3 style="margin:22px 0 8px; font-size:1rem; color:var(--rose-soft);">🎟 Birthday Love Coupons</h3>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:8px;">
+          <input type="text" id="c-coupon-title" class="glass-input" placeholder="Coupon Title" />
+          <input type="text" id="c-coupon-detail" class="glass-input" placeholder="Details..." />
+        </div>
+        <button type="button" class="liquid-pill liquid-pill--primary liquid-pill--sm" id="c-add-coupon-btn" style="margin-top:8px;">+ Add Coupon</button>
+        <div id="c-coupons-list" style="margin-top:10px;"></div>
+      </section>
+    </div>
+  </main>
+
+  <nav class="glass-dock" aria-label="Creator sections">
+    <a href="#c-share" class="dock-link">🔗 <span class="dock-text">Link</span></a>
+    <a href="#c-hero" class="dock-link">✨ <span class="dock-text">Hero</span></a>
+    <a href="#c-photos" class="dock-link">📸 <span class="dock-text">Photos</span></a>
+    <a href="#c-songs" class="dock-link">🎵 <span class="dock-text">Songs</span></a>
+    <a href="#c-notes" class="dock-link">💌 <span class="dock-text">Notes</span></a>
+  </nav>
+
+  <script src="./js/shared.js"></script>
+  <script src="./js/creator.js"></script>
+  <script src="./js/fx.js"></script>
+</body>
+</html>

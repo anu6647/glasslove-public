@@ -1,0 +1,96 @@
+{
+  "recipientName": "My Love",
+  "title": "Happy Birthday",
+  "subtitle": "A little universe of our favorite moments, songs, and love letters",
+  "introMessage": "To the most beautiful person in my life, Happy Birthday! I made this liquid-glass keepsake just for you—every photo, every song, and every note is a piece of my heart.",
+  "birthdayWish": "May every dream you whisper tonight come true, and may I get to celebrate every birthday beside you forever. Happy Birthday, gorgeous!",
+  "milestoneDate": "2024-02-14",
+  "theme": "champagne-sunset",
+  "signature": "Forever Yours",
+  "entranceEnabled": true,
+  "reasons": [
+    "The way your eyes light up whenever you talk about things you love.",
+    "How safe, calm, and at home I feel every time you hold my hand.",
+    "Your laugh—it is still my favorite sound in the entire world.",
+    "All the tiny thoughtful things you do that make ordinary days magical."
+  ],
+  "timeline": [
+    {
+      "id": 1,
+      "date": "Day One",
+      "title": "The Moment We Met",
+      "description": "The day my favorite chapter started without me even realizing how big it would become."
+    },
+    {
+      "id": 2,
+      "date": "First Date",
+      "title": "Hours Felt Like Minutes",
+      "description": "Talking non-stop and wishing the night didn't have to end."
+    },
+    {
+      "id": 3,
+      "date": "Today",
+      "title": "Your Birthday Celebration",
+      "description": "Celebrating you, your beauty, your kindness, and every adventure still ahead of us."
+    }
+  ],
+  "coupons": [
+    {
+      "id": 1,
+      "title": "Candlelight Dinner Date",
+      "detail": "Your favorite restaurant or homemade dinner, completely on me."
+    },
+    {
+      "id": 2,
+      "title": "Movie & Dessert Night",
+      "detail": "You pick the movie, unlimited cuddles & ice cream included."
+    },
+    {
+      "id": 3,
+      "title": "Surprise Weekend Drive",
+      "detail": "Playlist ready, windows down, wherever you want to go."
+    }
+  ],
+  "notes": [
+    {
+      "id": 1,
+      "title": "The Light You Bring",
+      "text": "Every moment with you is my favorite. You bring so much warmth and light into my life, and I am endlessly grateful to be your person.",
+      "date": "2026-12-18",
+      "signature": "Yours always"
+    },
+    {
+      "id": 2,
+      "title": "Your Smile",
+      "text": "I still catch myself smiling whenever you walk into a room. Even the most ordinary days turn magical the moment you laugh.",
+      "date": "2026-12-18",
+      "signature": "All my love"
+    },
+    {
+      "id": 3,
+      "title": "My Birthday Promise",
+      "text": "Happy Birthday my love! I promise to keep cheering for you, holding your hand through every season, and making today as unforgettable as you are.",
+      "date": "2026-12-18",
+      "signature": "Forever & always"
+    }
+  ],
+  "photos": [],
+  "songs": [
+    {
+      "id": 1,
+      "title": "Perfect",
+      "artist": "Ed Sheeran",
+      "note": "A timeless song dedicated to every moment we share.",
+      "url": "",
+      "cover": ""
+    },
+    {
+      "id": 2,
+      "title": "At Last",
+      "artist": "Etta James",
+      "note": "A classic melody that always reminds me of your smile.",
+      "url": "",
+      "cover": ""
+    }
+  ]
+}

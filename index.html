@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#130612" />
+  <meta name="description" content="A romantic liquid-glass birthday celebration." />
+  <title>Happy Birthday — Liquid Glass Love</title>
+  <script>if(matchMedia('(pointer:coarse)').matches||innerWidth<800||(navigator.hardwareConcurrency||8)<=4)document.documentElement.classList.add('lite')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/liquid-glass.css" />
+  <link rel="stylesheet" href="./css/enhance.css" />
+</head>
+<body>
+  <!-- Optical Liquid Glass Refraction Filter (sRGB to prevent gray ghosting) -->
+  <svg style="position:fixed; width:0; height:0; pointer-events:none;" aria-hidden="true">
+    <filter id="liquid-glass-lens" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+
+  <!-- Ambient Liquid Aurora -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-blob aurora-blob--1"></div>
+    <div class="aurora-blob aurora-blob--2"></div>
+    <div class="aurora-blob aurora-blob--3"></div>
+  </div>
+  <div class="aurora-noise" aria-hidden="true"></div>
+  <canvas id="hearts-canvas" aria-hidden="true"></canvas>
+
+  <!-- Grand Liquid Glass Gift Entrance -->
+  <div class="gift-veil" id="gift-veil" role="dialog" aria-modal="true" aria-label="Birthday surprise entrance">
+    <div class="liquid-glass gift-card">
+      <div class="gift-seal-orb">💝</div>
+      <span class="section-kicker">A Special Birthday Gift</span>
+      <h2 class="section-title" style="font-size: 2rem; margin-top: 4px;">
+        For <span id="veil-recipient">My Love</span>
+      </h2>
+      <p class="hero-subtitle" style="font-size: 0.94rem; margin-top: 10px;">
+        Everything inside was crafted just for you—our photos, our songs, and sealed letters from my heart.
+      </p>
+      <button type="button" class="liquid-pill liquid-pill--primary" id="open-gift-btn" style="margin-top: 22px; width: 100%;">
+        ✨ Tap to Unwrap Your Surprise
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Mini Music Pill -->
+  <div class="mini-player" id="mini-player" aria-live="polite">
+    <div class="mini-eq" aria-hidden="true"><span></span><span></span><span></span></div>
+    <span id="mini-track-name" style="font-size:0.82rem; font-weight:600; max-width:160px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Now Playing</span>
+    <button type="button" class="liquid-pill liquid-pill--sm" id="mini-toggle-btn" style="padding:4px 10px;">⏸</button>
+  </div>
+
+  <!-- Tablet / Laptop / Desktop Top Liquid Glass Bar -->
+  <header class="top-glass-bar" aria-label="Desktop navigation">
+    <div class="top-bar-brand" id="top-bar-brand">Liquid Glass Love</div>
+    <nav class="top-bar-nav">
+      <a href="#home" class="dock-link active" data-section="home">🎂 Wish</a>
+      <a href="#heart" class="dock-link" data-section="heart">💖 Heart</a>
+      <a href="#memories" class="dock-link" data-section="memories">📸 Photos</a>
+      <a href="#music" class="dock-link" data-section="music">🎵 Songs</a>
+      <a href="#timeline" class="dock-link" data-section="timeline">✨ Story</a>
+      <a href="#notes" class="dock-link" data-section="notes">💌 Notes</a>
+      <a href="#coupons" class="dock-link" data-section="coupons">🎟 Gifts</a>
+      <a href="./create.html" class="liquid-pill liquid-pill--primary liquid-pill--sm" id="top-create-btn" hidden>✨ Make One</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero & Interactive Birthday Cake -->
+    <section id="home" class="liquid-glass hero-card">
+      <div class="hero-bento">
+        <div>
+          <div class="hero-badge">✨ Made With Love Just For You</div>
+          <h1 class="hero-title">
+            <span id="hero-title-text">Happy Birthday</span>
+            <span class="hero-recipient" id="hero-recipient">My Love</span>
+          </h1>
+          <p class="hero-subtitle" id="hero-subtitle"></p>
+          <p class="hero-subtitle" id="hero-intro" style="margin-top: 14px; font-size: 0.96rem;"></p>
+
+          <!-- Live Milestone Counter -->
+          <div class="counter-grid" id="milestone-counter" hidden>
+            <div class="counter-cell">
+              <span class="counter-num" id="cnt-days">0</span>
+              <span class="counter-label">Days</span>
+            </div>
+            <div class="counter-cell">
+              <span class="counter-num" id="cnt-hours">0</span>
+              <span class="counter-label">Hours</span>
+            </div>
+            <div class="counter-cell">
+              <span class="counter-num" id="cnt-mins">0</span>
+              <span class="counter-label">Minutes</span>
+            </div>
+            <div class="counter-cell">
+              <span class="counter-num" id="cnt-secs">0</span>
+              <span class="counter-label">Seconds</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Candle Ritual -->
+        <div class="cake-stage">
+          <div class="cake-visual" id="cake-trigger" role="button" tabindex="0" aria-label="Make a birthday wish and blow out the candles">
+            <div class="candles-row" id="candles-row">
+              <div class="candle"><span class="flame"></span></div>
+              <div class="candle"><span class="flame"></span></div>
+              <div class="candle"><span class="flame"></span></div>
+            </div>
+            <div class="cake-tier-top"></div>
+            <div class="cake-tier-base"></div>
+          </div>
+          <button type="button" class="liquid-pill liquid-pill--primary liquid-pill--sm" id="wish-btn">
+            🎂 Tap Cake to Blow Candles &amp; Reveal Wish
+          </button>
+          <div class="wish-reveal" id="wish-reveal"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reasons I Love You Deck -->
+    <section id="reasons" class="section" hidden>
+      <div class="liquid-glass liquid-glass--interactive reason-card">
+        <span class="section-kicker" id="reason-counter">Reason #1</span>
+        <p class="reason-quote" id="reason-quote"></p>
+        <button type="button" class="liquid-pill liquid-pill--primary liquid-pill--sm" id="next-reason-btn">
+          💕 Show Another Reason I Love You
+        </button>
+      </div>
+    </section>
+
+    <!-- 3D Photo Heart -->
+    <section id="heart" class="section">
+      <div class="liquid-glass heart-card">
+        <span class="section-kicker">Made Of Our Memories</span>
+        <h2 class="section-title">Our Heart In 3D</h2>
+        <div class="heart-stage" id="heart-stage"><div class="heart-world" id="heart-world"></div></div>
+        <div class="heart-caption" id="heart-caption"></div>
+        <p class="heart-hint" id="heart-hint">Drag to spin the heart · tap a photo to bring it close 💞</p>
+      </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section id="memories" class="section">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Captured Moments</span>
+          <h2 class="section-title">Our Memories</h2>
+        </div>
+        <button type="button" class="liquid-pill liquid-pill--sm" id="sparkle-btn">✨ Send Love</button>
+      </div>
+      <div class="photo-grid" id="photo-grid"></div>
+    </section>
+
+    <!-- Music Player -->
+    <section id="music" class="section">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Our Soundtrack</span>
+          <h2 class="section-title">Songs That Feel Like Us</h2>
+        </div>
+      </div>
+      <div class="liquid-glass player-shell" id="player-shell">
+        <div class="player-main">
+          <div class="vinyl-wrap">
+            <div class="vinyl-disc" id="vinyl-disc">
+              <img class="vinyl-art" id="vinyl-art" alt="Album Cover" />
+            </div>
+          </div>
+          <div>
+            <h3 class="track-title" id="track-title">Select a Song</h3>
+            <p class="track-artist" id="track-artist">—</p>
+            <p class="track-dedication" id="track-note"></p>
+
+            <div id="audio-controls-wrap">
+              <input type="range" class="progress-bar" id="seek-bar" min="0" max="100" value="0" aria-label="Seek audio" />
+              <div class="time-row">
+                <span id="time-current">0:00</span>
+                <span id="time-duration">0:00</span>
+              </div>
+              <div class="player-controls">
+                <button type="button" class="liquid-pill liquid-pill--sm" id="prev-track">⏮ Prev</button>
+                <button type="button" class="liquid-pill liquid-pill--primary" id="play-pause">▶ Play</button>
+                <button type="button" class="liquid-pill liquid-pill--sm" id="next-track">Next ⏭</button>
+              </div>
+            </div>
+
+            <div class="embed-box" id="embed-box" hidden></div>
+          </div>
+        </div>
+        <div class="playlist" id="playlist"></div>
+        <audio id="audio-el" preload="metadata"></audio>
+      </div>
+    </section>
+
+    <!-- Our Story Timeline -->
+    <section id="timeline" class="section" hidden>
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Milestones</span>
+          <h2 class="section-title">Our Story</h2>
+        </div>
+      </div>
+      <div class="liquid-glass timeline-list" id="timeline-list"></div>
+    </section>
+
+    <!-- Love Notes -->
+    <section id="notes" class="section">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Sealed For You</span>
+          <h2 class="section-title">Love Notes</h2>
+        </div>
+        <button type="button" class="liquid-pill liquid-pill--sm" id="open-all-notes">💌 Unseal All</button>
+      </div>
+      <div class="notes-grid" id="notes-grid"></div>
+    </section>
+
+    <!-- Birthday Love Coupons -->
+    <section id="coupons" class="section" hidden>
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Tap To Redeem Anytime</span>
+          <h2 class="section-title">Birthday Love Coupons</h2>
+        </div>
+      </div>
+      <div class="coupons-grid" id="coupons-grid"></div>
+    </section>
+
+    <!-- Public Template CTA (hidden automatically on personal gift links) -->
+    <section id="showcase-footer" class="section" hidden>
+      <div class="liquid-glass admin-card" style="text-align:center;">
+        <span class="section-kicker">Want To Surprise Someone Special?</span>
+        <h2 class="section-title" style="font-size:1.55rem;">Create Your Own Birthday Link</h2>
+        <p style="max-width:560px; margin:8px auto 16px; font-size:0.92rem; color:var(--text-secondary);">
+          Customize a liquid-glass birthday page with your own photos, songs, love notes, and coupons—then share a read-only link they can interact with on any phone or computer.
+        </p>
+        <a href="./create.html" class="liquid-pill liquid-pill--primary">💝 Create One For Your Girlfriend</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Photo Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="liquid-glass lightbox-inner">
+      <img class="lightbox-img" id="lightbox-img" alt="Memory" />
+      <p class="photo-caption" id="lightbox-caption" style="margin-top: 12px; -webkit-line-clamp: unset;"></p>
+      <span class="photo-date" id="lightbox-date"></span>
+      <div class="lightbox-controls">
+        <button type="button" class="liquid-pill liquid-pill--sm" id="lb-prev">◀ Prev</button>
+        <button type="button" class="liquid-pill liquid-pill--primary liquid-pill--sm" id="lb-heart">💖 Love This</button>
+        <button type="button" class="liquid-pill liquid-pill--sm" id="lb-next">Next ▶</button>
+        <button type="button" class="liquid-pill liquid-pill--sm" id="lb-close">✕ Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Liquid Glass Bottom Dock -->
+  <nav class="glass-dock" aria-label="Primary navigation">
+    <a href="#home" class="dock-link active" data-section="home">🎂 <span class="dock-text">Wish</span></a>
+    <a href="#memories" class="dock-link" data-section="memories">📸 <span class="dock-text">Photos</span></a>
+    <a href="#music" class="dock-link" data-section="music">🎵 <span class="dock-text">Songs</span></a>
+    <a href="#timeline" class="dock-link" data-section="timeline">✨ <span class="dock-text">Story</span></a>
+    <a href="#notes" class="dock-link" data-section="notes">💌 <span class="dock-text">Notes</span></a>
+    <a href="#coupons" class="dock-link" data-section="coupons">🎟 <span class="dock-text">Gifts</span></a>
+  </nav>
+
+  <script src="./js/shared.js"></script>
+  <script src="./js/viewer.js"></script>
+  <script src="./js/heart3d.js"></script>
+  <script src="./js/fx.js"></script>
+</body>
+</html>
