@@ -11,7 +11,7 @@ Static site, no server, no login. Works on GitHub Pages, Netlify, Vercel.
 ## Deploy on GitHub Pages
 1. Put ALL these files at the ROOT of your repo (index.html must be in the top folder).
 2. Repo → Settings → Pages → Source: "Deploy from a branch" → Branch: main, folder: / (root) → Save.
-3. Open https://YOUR-USERNAME.github.io/YOUR-REPO/ after ~1 minute.
+3. Open https://anu6647.github.io/glasslove-public/ 
 
 ## Change the content
 Edit `data/content.json` (names, notes, songs, photos) and commit.
